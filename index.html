@@ -7,12 +7,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        // Set the theme before first paint to avoid a flash of the wrong colors.
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) {}
+            var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        })();
+    </script>
     <style>
+        :root {
+            --bg: #ffffff;
+            --text: #222222;
+            --muted: #777777;
+            --border: #e5e5e5;
+            color-scheme: light;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #161618;
+            --text: #e6e6e6;
+            --muted: #9a9a9a;
+            --border: #333336;
+            color-scheme: dark;
+        }
+
         body {
             margin: 0;
             padding: 64px 20px;
-            background-color: white;
-            color: #222;
+            background-color: var(--bg);
+            color: var(--text);
             font-family: 'Lora', Georgia, serif;
         }
 
@@ -61,15 +86,15 @@
 
         .projects li {
             padding: 20px 0;
-            border-top: 1px solid #e5e5e5;
+            border-top: 1px solid var(--border);
         }
 
         .projects li:last-child {
-            border-bottom: 1px solid #e5e5e5;
+            border-bottom: 1px solid var(--border);
         }
 
         .projects a {
-            color: #222;
+            color: var(--text);
             font-size: 1.2rem;
             font-weight: 600;
             text-decoration: none;
@@ -81,7 +106,7 @@
 
         .projects .lang {
             margin-left: 8px;
-            color: #777;
+            color: var(--muted);
             font-size: 0.9rem;
         }
 
@@ -89,6 +114,37 @@
             margin: 6px 0 0;
             line-height: 1.7;
         }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--bg);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--muted);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Show the moon in light mode and the sun in dark mode */
+        .theme-toggle .sun { display: none; }
+        :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+        :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 
         /* Stack the photo above the text on narrow screens */
         @media (max-width: 700px) {
@@ -107,6 +163,15 @@
     </style>
 </head>
 <body>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+    </button>
     <main>
         <h1>Aldo Nunez</h1>
         <div class="intro">
@@ -138,5 +203,32 @@
             </li>
         </ul>
     </main>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var toggle = document.querySelector('.theme-toggle');
+            var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+            function apply(theme) {
+                root.setAttribute('data-theme', theme);
+                toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            }
+
+            apply(root.getAttribute('data-theme'));
+
+            toggle.addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                apply(next);
+                try { localStorage.setItem('theme', next); } catch (e) {}
+            });
+
+            // Follow the system setting until the visitor picks a theme themselves.
+            media.addEventListener('change', function (e) {
+                var stored = null;
+                try { stored = localStorage.getItem('theme'); } catch (e2) {}
+                if (!stored) apply(e.matches ? 'dark' : 'light');
+            });
+        })();
+    </script>
 </body>
 </html>
