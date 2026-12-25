@@ -344,8 +344,8 @@
             <li>
                 <div>
                     <h3>Autonomous UAV</h3>
-                    <p class="meta">Python</p>
-                    <p>A DJI Tello drone programmed to fly autonomously, with real-time YOLO and HSV object detection on a multithreaded video pipeline.</p>
+                    <p class="meta">Python · OpenCV</p>
+                    <p>A DJI Tello drone that flies a preprogrammed route on its own. The control app streams live video while the mission runs on a separate thread. I also simulated Kalman filtering and PID control to study how a drone holds steady in wind.</p>
                 </div>
                 <div class="media">
                     <video src="videos/drone.mp4" poster="pngs/drone-poster.jpg" width="960" height="650" controls muted playsinline preload="none" aria-label="Screen recording of the drone control app, showing the live camera view as the drone takes off and climbs beside a house, with boxes around detected plants and a car"></video>
@@ -355,7 +355,7 @@
                 <div>
                     <h3><a href="https://github.com/aldonunez05/ascii-viewer-rust" target="_blank" rel="noopener">ASCII 3D Model Viewer</a></h3>
                     <p class="meta">Rust</p>
-                    <p>A terminal-based 3D model viewer that loads Wavefront .obj files and renders them as spinning, shaded ASCII art.</p>
+                    <p>A 3D renderer that draws spinning models in the terminal, written without a graphics library. It loads .obj files and handles triangulation, perspective projection, depth buffering and lighting, then turns brightness into ASCII characters.</p>
                     <ul class="links">
                         <li><a href="https://github.com/aldonunez05/ascii-viewer-rust" target="_blank" rel="noopener">Source code</a></li>
                     </ul>
@@ -371,7 +371,7 @@
                 <div>
                     <h3><a href="https://aldonunez05.github.io/astar-snake/" target="_blank" rel="noopener">A* Snake</a></h3>
                     <p class="meta">JavaScript</p>
-                    <p>A snake game that plays itself, using the A* search algorithm for autonomous pathfinding with real-time graphics.</p>
+                    <p>A snake game that plays itself. It finds the shortest path to the food with A*, but only takes it if the snake could still reach its own tail afterward. Otherwise, it uses flood fill to move toward the most open space.</p>
                     <ul class="links">
                         <li><a href="https://aldonunez05.github.io/astar-snake/" target="_blank" rel="noopener">Live demo</a></li>
                         <li><a href="https://github.com/aldonunez05/astar-snake" target="_blank" rel="noopener">Source code</a></li>
@@ -387,8 +387,8 @@
             <li>
                 <div>
                     <h3><a href="https://github.com/aldonunez05/ball-classifier" target="_blank" rel="noopener">Sports Ball Image Classifier</a></h3>
-                    <p class="meta">PyTorch</p>
-                    <p>An image classifier that progresses from a CNN built from scratch to ResNet18 transfer learning, reaching about 88% accuracy, with predictions served through a Flask web app.</p>
+                    <p class="meta">Python · PyTorch · Flask</p>
+                    <p>Identifies 10 types of sports balls from a photo. On the same small dataset, moving from a CNN built from scratch to transfer learning with ResNet18 raised test accuracy from 56% to 88%. A Flask web app shows the top 3 predictions for any uploaded photo.</p>
                     <ul class="links">
                         <li><a href="ball-classifier-report.pdf" target="_blank" rel="noopener">Report</a></li>
                         <li><a href="https://github.com/aldonunez05/ball-classifier" target="_blank" rel="noopener">Source code</a></li>
@@ -404,8 +404,8 @@
             <li>
                 <div>
                     <h3><a href="job-fraud-report.pdf" target="_blank" rel="noopener">Fraudulent Job Posting Detection</a></h3>
-                    <p class="meta">R</p>
-                    <p>A comparison of five machine learning models for spotting fake job ads among 17,595 postings. The best, a random forest, reached a test ROC AUC of 0.988, and can catch 86% of scams while flagging about 2% of real postings.</p>
+                    <p class="meta">R · tidymodels</p>
+                    <p>Compares five machine learning models for spotting fake job ads among 17,595 postings, only about 5% of them fake. The best, a random forest, reached a test ROC AUC of 0.988 and can catch 86% of scams while flagging about 2% of real postings.</p>
                     <ul class="links">
                         <li><a href="job-fraud-report.pdf" target="_blank" rel="noopener">Report</a></li>
                         <li><a href="https://github.com/aldonunez05/PSTAT_231_ML/tree/main/final_project" target="_blank" rel="noopener">Source code</a></li>
