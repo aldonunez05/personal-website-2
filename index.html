@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aldo Nunez | Personal Website</title>
+    <meta name="description" content="Aldo Nunez is a Statistics and Data Science student at UC Santa Barbara interested in computer vision and software engineering.">
+    <link rel="canonical" href="https://aldonunezjr.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aldonunezjr.com/">
+    <meta property="og:title" content="Aldo Nunez">
+    <meta property="og:description" content="Statistics and Data Science student at UC Santa Barbara interested in computer vision and software engineering.">
+    <meta property="og:image" content="https://aldonunezjr.com/pngs/headshot.jpg">
+    <meta property="og:image:alt" content="Headshot of Aldo Nunez">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
@@ -58,8 +68,11 @@
             gap: 48px;
         }
 
-        .intro p {
+        .intro-text {
             flex: 1;
+        }
+
+        .intro p {
             margin: 0;
             font-size: 1.125rem;
             line-height: 1.8;
@@ -72,47 +85,98 @@
             object-fit: cover;
         }
 
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            margin: 24px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .links a {
+            color: var(--text);
+            font-weight: 600;
+            text-underline-offset: 4px;
+        }
+
         h2 {
             margin: 64px 0 24px;
             font-size: 1.75rem;
             font-weight: 600;
         }
 
+        .experience,
         .projects {
             list-style: none;
             margin: 0;
             padding: 0;
         }
 
-        .projects li {
+        .experience li,
+        .projects > li {
             padding: 20px 0;
             border-top: 1px solid var(--border);
         }
 
-        .projects li:last-child {
+        .experience li:last-child,
+        .projects > li:last-child {
             border-bottom: 1px solid var(--border);
         }
 
-        .projects a {
-            color: var(--text);
+        .experience h3,
+        .projects h3 {
+            display: inline;
+            margin: 0;
             font-size: 1.2rem;
             font-weight: 600;
+        }
+
+        .projects h3 a {
+            color: var(--text);
             text-decoration: none;
         }
 
-        .projects a:hover {
+        .projects h3 a:hover {
             text-decoration: underline;
         }
 
+        .projects p a {
+            color: var(--text);
+        }
+
+        .experience .dates,
         .projects .lang {
             margin-left: 8px;
             color: var(--muted);
             font-size: 0.9rem;
         }
 
+        .experience p,
         .projects p {
             margin: 6px 0 0;
             line-height: 1.7;
+        }
+
+        .projects picture,
+        .projects video {
+            display: block;
+            margin-top: 16px;
+        }
+
+        .projects picture img,
+        .projects video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .projects .demo { max-width: 260px; }
+        .projects .plot { max-width: 560px; }
+
+        .projects .caption {
+            color: var(--muted);
+            font-size: 0.9rem;
         }
 
         .theme-toggle {
@@ -175,31 +239,79 @@
     <main>
         <h1>Aldo Nunez</h1>
         <div class="intro">
-            <p>Hello! My name is Aldo Nunez. I am currently an undergraduate student at UC Santa Barbara, studying Statistics and Data Science. I was born and raised in San Diego, California, and I have previous experience working as a Software Engineer at Piper Networks. A few of my hobbies include chess, piano, soccer, and, of course, programming. I plan to attend graduate school for Computer Science, as I am interested in the field of computer vision. Feel free to contact me at <strong>firstname.lastname.jr@gmail.com</strong>.</p>
+            <div class="intro-text">
+                <p>Hello! My name is Aldo Nunez. I am currently an undergraduate student at UC Santa Barbara, studying Statistics and Data Science. I was born and raised in San Diego, California, and I have previous experience working as a Software Engineer at Piper Networks. A few of my hobbies include chess, piano, soccer, and, of course, programming. I plan to attend graduate school for Computer Science, as I am interested in the field of computer vision.</p>
+                <ul class="links">
+                    <li><a href="mailto:aldo.nunez.jr@gmail.com">Email</a></li>
+                    <li><a href="https://github.com/aldonunez05" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/aldo-nunez" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+                </ul>
+            </div>
             <img src="pngs/headshot.jpg" alt="Headshot of Aldo Nunez">
         </div>
+
+        <h2>Experience</h2>
+        <ul class="experience">
+            <li>
+                <h3>Software Engineering Intern, Piper Networks</h3>
+                <span class="dates">Jun 2026 – Sep 2026</span>
+                <p>Implemented Deep Closest Point, a learning-based point cloud registration model, to automatically align LiDAR scans of subway tunnels. Also built a tool that overlays underground track geometry on real-world maps.</p>
+            </li>
+            <li>
+                <h3>Software Engineering Intern, Piper Networks</h3>
+                <span class="dates">Jun 2025 – Sep 2025</span>
+                <p>Built a VR LiDAR viewer in Godot, and Python testing and calibration tools for a real-time train-safety platform deployed by the MBTA and MTA.</p>
+            </li>
+            <li>
+                <h3>Data Engineer, CYBSSA</h3>
+                <span class="dates">Jan 2025 – Jun 2025</span>
+                <p>Designed and implemented PySpark ETL pipelines on AWS EMR to process 1 TB of raw data, improving ingestion efficiency by 30%.</p>
+            </li>
+        </ul>
 
         <h2>Projects</h2>
         <ul class="projects">
             <li>
-                <a href="https://github.com/aldonunez05/ascii-viewer-rust" target="_blank" rel="noopener">ASCII 3D Model Viewer</a>
+                <h3>Autonomous UAV</h3>
+                <span class="lang">Python</span>
+                <p>A DJI Tello drone programmed to fly autonomously, with real-time YOLO and HSV object detection on a multithreaded video pipeline.</p>
+                <video class="plot" src="videos/drone.mp4" poster="pngs/drone-poster.jpg" width="960" height="650" controls muted playsinline preload="none" aria-label="Screen recording of the drone control app, showing the live camera view as the drone takes off and climbs beside a house, with boxes around detected plants and a car"></video>
+            </li>
+            <li>
+                <h3><a href="https://github.com/aldonunez05/ascii-viewer-rust" target="_blank" rel="noopener">ASCII 3D Model Viewer</a></h3>
                 <span class="lang">Rust</span>
                 <p>A terminal-based 3D model viewer that loads Wavefront .obj files and renders them as spinning, shaded ASCII art.</p>
+                <picture class="demo">
+                    <source srcset="pngs/ascii-viewer.png" media="(prefers-reduced-motion: reduce)">
+                    <img src="pngs/ascii-viewer.gif" alt="A cube spinning in the terminal, drawn in shaded ASCII characters" width="480" height="480" loading="lazy">
+                </picture>
             </li>
             <li>
-                <a href="https://aldonunez05.github.io/astar-snake/" target="_blank" rel="noopener">A* Snake</a>
+                <h3><a href="https://aldonunez05.github.io/astar-snake/" target="_blank" rel="noopener">A* Snake</a></h3>
                 <span class="lang">JavaScript</span>
-                <p>A snake game that plays itself, using the A* search algorithm for autonomous pathfinding with real-time graphics.</p>
+                <p>A snake game that plays itself, using the A* search algorithm for autonomous pathfinding with real-time graphics. <a href="https://github.com/aldonunez05/astar-snake" target="_blank" rel="noopener">Source code</a></p>
+                <picture class="demo">
+                    <source srcset="pngs/astar-snake.png" media="(prefers-reduced-motion: reduce)">
+                    <img src="pngs/astar-snake.gif" alt="The snake steering itself to food on a black grid" width="500" height="500" loading="lazy">
+                </picture>
             </li>
             <li>
-                <a href="https://github.com/aldonunez05/San_Diego_Traffic_Collision_Severity_Prediction" target="_blank" rel="noopener">San Diego Traffic Collision Severity Prediction</a>
-                <span class="lang">Python</span>
-                <p>A machine learning analysis of San Diego traffic collision data that predicts crash severity and identifies key risk factors, using a Random Forest classifier, SMOTE, and SHAP.</p>
+                <h3><a href="https://github.com/aldonunez05/ball-classifier" target="_blank" rel="noopener">Sports Ball Image Classifier</a></h3>
+                <span class="lang">PyTorch</span>
+                <p>An image classifier that progresses from a CNN built from scratch to ResNet18 transfer learning, reaching about 88% accuracy, with predictions served through a Flask web app.</p>
+                <picture class="demo">
+                    <source srcset="pngs/ball-classifier.png" media="(prefers-reduced-motion: reduce)">
+                    <img src="pngs/ball-classifier.gif" alt="The Flask app identifying uploaded photos of tennis, billiards, baseball and golf balls, showing its top 3 predictions for each" width="600" height="930" loading="lazy">
+                </picture>
             </li>
             <li>
-                <a href="https://github.com/aldonunez05/utilsbtw" target="_blank" rel="noopener">Utilsbtw</a>
-                <span class="lang">C</span>
-                <p>A rewrite of basic Unix command-line utilities in C.</p>
+                <h3><a href="job-fraud-report.pdf" target="_blank" rel="noopener">Fraudulent Job Posting Detection</a></h3>
+                <span class="lang">R</span>
+                <p>A comparison of five machine learning models for spotting fake job ads among 17,595 postings. The best, a random forest, reached a test ROC AUC of 0.988, and can catch 86% of scams while flagging about 2% of real postings. <a href="https://github.com/aldonunez05/PSTAT_231_ML/tree/main/final_project" target="_blank" rel="noopener">Source code</a></p>
+                <picture class="plot">
+                    <img src="pngs/job-fraud-roc.png" alt="ROC and precision-recall curves for the random forest on the test set, both far above the random-guessing baseline" width="1333" height="677" loading="lazy">
+                </picture>
             </li>
         </ul>
     </main>
