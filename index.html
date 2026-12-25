@@ -101,35 +101,56 @@
         }
 
         h2 {
-            margin: 64px 0 24px;
-            font-size: 1.75rem;
+            margin: 72px 0 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 1.125rem;
             font-weight: 600;
         }
 
         .experience,
         .projects {
-            list-style: none;
             margin: 0;
             padding: 0;
+            list-style: none;
         }
 
-        .experience li,
-        .projects > li {
-            padding: 20px 0;
-            border-top: 1px solid var(--border);
+        .experience li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: baseline;
+            gap: 4px 24px;
+            margin-top: 28px;
         }
 
-        .experience li:last-child,
-        .projects > li:last-child {
-            border-bottom: 1px solid var(--border);
+        .experience p {
+            grid-column: 1 / -1;
         }
 
-        .experience h3,
-        .projects h3 {
-            display: inline;
+        .experience p,
+        .projects p {
             margin: 0;
-            font-size: 1.2rem;
-            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Text on the left, a same-sized visual on the right */
+        .projects > li {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
         }
 
         .projects h3 a {
@@ -141,42 +162,80 @@
             text-decoration: underline;
         }
 
-        .projects p a {
-            color: var(--text);
+        .projects .meta {
+            margin: 2px 0 10px;
         }
 
-        .experience .dates,
-        .projects .lang {
-            margin-left: 8px;
-            color: var(--muted);
-            font-size: 0.9rem;
+        .projects .links {
+            gap: 4px 20px;
+            margin-top: 12px;
+            font-size: 0.95rem;
         }
 
-        .experience p,
-        .projects p {
-            margin: 6px 0 0;
+        .projects .links a {
+            font-weight: 400;
+        }
+
+        .media {
+            box-sizing: border-box;
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .media.dark { background: #000000; }
+        .media.ascii { background: #111113; }
+
+        .media img,
+        .media video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .setup {
+            margin: 28px 0 0;
             line-height: 1.7;
         }
 
-        .projects picture,
-        .projects video {
-            display: block;
-            margin-top: 16px;
+        .setup a {
+            color: var(--text);
         }
 
-        .projects picture img,
-        .projects video {
+        .configs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 24px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .configs a {
             display: block;
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .configs a:hover {
+            text-decoration: underline;
+        }
+
+        .configs img {
+            display: block;
+            box-sizing: border-box;
             width: 100%;
             height: auto;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
         }
 
-        .projects .demo { max-width: 260px; }
-        .projects .plot { max-width: 560px; }
-
-        .projects .caption {
-            color: var(--muted);
-            font-size: 0.9rem;
+        .configs a:hover img {
+            border-color: var(--muted);
         }
 
         .theme-toggle {
@@ -223,6 +282,16 @@
                 height: auto;
                 aspect-ratio: 1 / 1;
             }
+
+            .configs,
+            .experience li,
+            .projects > li {
+                grid-template-columns: 1fr;
+            }
+
+            .projects > li {
+                gap: 16px;
+            }
         }
     </style>
 </head>
@@ -255,17 +324,17 @@
         <ul class="experience">
             <li>
                 <h3>Software Engineering Intern, Piper Networks</h3>
-                <span class="dates">Jun 2026 – Sep 2026</span>
+                <span class="meta">Jun 2026 – Sep 2026</span>
                 <p>Implemented Deep Closest Point, a learning-based point cloud registration model, to automatically align LiDAR scans of subway tunnels. Also built a tool that overlays underground track geometry on real-world maps.</p>
             </li>
             <li>
                 <h3>Software Engineering Intern, Piper Networks</h3>
-                <span class="dates">Jun 2025 – Sep 2025</span>
+                <span class="meta">Jun 2025 – Sep 2025</span>
                 <p>Built a VR LiDAR viewer in Godot, and Python testing and calibration tools for a real-time train-safety platform deployed by the MBTA and MTA.</p>
             </li>
             <li>
                 <h3>Data Engineer, CYBSSA</h3>
-                <span class="dates">Jan 2025 – Jun 2025</span>
+                <span class="meta">Jan 2025 – Jun 2025</span>
                 <p>Designed and implemented PySpark ETL pipelines on AWS EMR to process 1 TB of raw data, improving ingestion efficiency by 30%.</p>
             </li>
         </ul>
@@ -273,45 +342,109 @@
         <h2>Projects</h2>
         <ul class="projects">
             <li>
-                <h3>Autonomous UAV</h3>
-                <span class="lang">Python</span>
-                <p>A DJI Tello drone programmed to fly autonomously, with real-time YOLO and HSV object detection on a multithreaded video pipeline.</p>
-                <video class="plot" src="videos/drone.mp4" poster="pngs/drone-poster.jpg" width="960" height="650" controls muted playsinline preload="none" aria-label="Screen recording of the drone control app, showing the live camera view as the drone takes off and climbs beside a house, with boxes around detected plants and a car"></video>
+                <div>
+                    <h3>Autonomous UAV</h3>
+                    <p class="meta">Python</p>
+                    <p>A DJI Tello drone programmed to fly autonomously, with real-time YOLO and HSV object detection on a multithreaded video pipeline.</p>
+                </div>
+                <div class="media">
+                    <video src="videos/drone.mp4" poster="pngs/drone-poster.jpg" width="960" height="650" controls muted playsinline preload="none" aria-label="Screen recording of the drone control app, showing the live camera view as the drone takes off and climbs beside a house, with boxes around detected plants and a car"></video>
+                </div>
             </li>
             <li>
-                <h3><a href="https://github.com/aldonunez05/ascii-viewer-rust" target="_blank" rel="noopener">ASCII 3D Model Viewer</a></h3>
-                <span class="lang">Rust</span>
-                <p>A terminal-based 3D model viewer that loads Wavefront .obj files and renders them as spinning, shaded ASCII art.</p>
-                <picture class="demo">
-                    <source srcset="pngs/ascii-viewer.png" media="(prefers-reduced-motion: reduce)">
-                    <img src="pngs/ascii-viewer.gif" alt="A cube spinning in the terminal, drawn in shaded ASCII characters" width="480" height="480" loading="lazy">
-                </picture>
+                <div>
+                    <h3><a href="https://github.com/aldonunez05/ascii-viewer-rust" target="_blank" rel="noopener">ASCII 3D Model Viewer</a></h3>
+                    <p class="meta">Rust</p>
+                    <p>A terminal-based 3D model viewer that loads Wavefront .obj files and renders them as spinning, shaded ASCII art.</p>
+                    <ul class="links">
+                        <li><a href="https://github.com/aldonunez05/ascii-viewer-rust" target="_blank" rel="noopener">Source code</a></li>
+                    </ul>
+                </div>
+                <div class="media ascii">
+                    <picture>
+                        <source srcset="pngs/ascii-viewer.png" media="(prefers-reduced-motion: reduce)">
+                        <img src="pngs/ascii-viewer.gif" alt="A cube spinning in the terminal, drawn in shaded ASCII characters" width="480" height="480" loading="lazy">
+                    </picture>
+                </div>
             </li>
             <li>
-                <h3><a href="https://aldonunez05.github.io/astar-snake/" target="_blank" rel="noopener">A* Snake</a></h3>
-                <span class="lang">JavaScript</span>
-                <p>A snake game that plays itself, using the A* search algorithm for autonomous pathfinding with real-time graphics. <a href="https://github.com/aldonunez05/astar-snake" target="_blank" rel="noopener">Source code</a></p>
-                <picture class="demo">
-                    <source srcset="pngs/astar-snake.png" media="(prefers-reduced-motion: reduce)">
-                    <img src="pngs/astar-snake.gif" alt="The snake steering itself to food on a black grid" width="500" height="500" loading="lazy">
-                </picture>
+                <div>
+                    <h3><a href="https://aldonunez05.github.io/astar-snake/" target="_blank" rel="noopener">A* Snake</a></h3>
+                    <p class="meta">JavaScript</p>
+                    <p>A snake game that plays itself, using the A* search algorithm for autonomous pathfinding with real-time graphics.</p>
+                    <ul class="links">
+                        <li><a href="https://aldonunez05.github.io/astar-snake/" target="_blank" rel="noopener">Live demo</a></li>
+                        <li><a href="https://github.com/aldonunez05/astar-snake" target="_blank" rel="noopener">Source code</a></li>
+                    </ul>
+                </div>
+                <div class="media dark">
+                    <picture>
+                        <source srcset="pngs/astar-snake.png" media="(prefers-reduced-motion: reduce)">
+                        <img src="pngs/astar-snake.gif" alt="The snake steering itself to food on a black grid" width="500" height="500" loading="lazy">
+                    </picture>
+                </div>
             </li>
             <li>
-                <h3><a href="https://github.com/aldonunez05/ball-classifier" target="_blank" rel="noopener">Sports Ball Image Classifier</a></h3>
-                <span class="lang">PyTorch</span>
-                <p>An image classifier that progresses from a CNN built from scratch to ResNet18 transfer learning, reaching about 88% accuracy, with predictions served through a Flask web app.</p>
-                <picture class="demo">
-                    <source srcset="pngs/ball-classifier.png" media="(prefers-reduced-motion: reduce)">
-                    <img src="pngs/ball-classifier.gif" alt="The Flask app identifying uploaded photos of tennis, billiards, baseball and golf balls, showing its top 3 predictions for each" width="600" height="930" loading="lazy">
-                </picture>
+                <div>
+                    <h3><a href="https://github.com/aldonunez05/ball-classifier" target="_blank" rel="noopener">Sports Ball Image Classifier</a></h3>
+                    <p class="meta">PyTorch</p>
+                    <p>An image classifier that progresses from a CNN built from scratch to ResNet18 transfer learning, reaching about 88% accuracy, with predictions served through a Flask web app.</p>
+                    <ul class="links">
+                        <li><a href="ball-classifier-report.pdf" target="_blank" rel="noopener">Report</a></li>
+                        <li><a href="https://github.com/aldonunez05/ball-classifier" target="_blank" rel="noopener">Source code</a></li>
+                    </ul>
+                </div>
+                <div class="media">
+                    <picture>
+                        <source srcset="pngs/ball-classifier.png" media="(prefers-reduced-motion: reduce)">
+                        <img src="pngs/ball-classifier.gif" alt="The Flask app identifying uploaded photos of tennis, billiards, baseball and golf balls, showing its top 3 predictions for each" width="412" height="545" loading="lazy">
+                    </picture>
+                </div>
             </li>
             <li>
-                <h3><a href="job-fraud-report.pdf" target="_blank" rel="noopener">Fraudulent Job Posting Detection</a></h3>
-                <span class="lang">R</span>
-                <p>A comparison of five machine learning models for spotting fake job ads among 17,595 postings. The best, a random forest, reached a test ROC AUC of 0.988, and can catch 86% of scams while flagging about 2% of real postings. <a href="https://github.com/aldonunez05/PSTAT_231_ML/tree/main/final_project" target="_blank" rel="noopener">Source code</a></p>
-                <picture class="plot">
-                    <img src="pngs/job-fraud-roc.png" alt="ROC and precision-recall curves for the random forest on the test set, both far above the random-guessing baseline" width="1333" height="677" loading="lazy">
-                </picture>
+                <div>
+                    <h3><a href="job-fraud-report.pdf" target="_blank" rel="noopener">Fraudulent Job Posting Detection</a></h3>
+                    <p class="meta">R</p>
+                    <p>A comparison of five machine learning models for spotting fake job ads among 17,595 postings. The best, a random forest, reached a test ROC AUC of 0.988, and can catch 86% of scams while flagging about 2% of real postings.</p>
+                    <ul class="links">
+                        <li><a href="job-fraud-report.pdf" target="_blank" rel="noopener">Report</a></li>
+                        <li><a href="https://github.com/aldonunez05/PSTAT_231_ML/tree/main/final_project" target="_blank" rel="noopener">Source code</a></li>
+                    </ul>
+                </div>
+                <div class="media">
+                    <picture>
+                        <img src="pngs/job-fraud-roc.png" alt="ROC and precision-recall curves for the random forest on the test set, both far above the random-guessing baseline" width="1425" height="750" loading="lazy">
+                    </picture>
+                </div>
+            </li>
+        </ul>
+
+        <h2>My Setup</h2>
+        <p class="setup">I use NixOS with the Hyprland window manager, and Neovim as my editor. My Neovim config is written in Lua and built on kickstart.nvim. Waybar is my status bar and kitty is my terminal. My config files are <a href="https://github.com/aldonunez05/config_stuff" target="_blank" rel="noopener">on GitHub</a>, and each image below opens that tool's folder.</p>
+        <ul class="configs">
+            <li>
+                <a href="https://github.com/aldonunez05/config_stuff/tree/main/neovim" target="_blank" rel="noopener">
+                    <img src="pngs/config/neovim.png" alt="" width="1120" height="660" loading="lazy">
+                    Neovim
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/aldonunez05/config_stuff/tree/main/hyprland" target="_blank" rel="noopener">
+                    <img src="pngs/config/hyprland.png" alt="" width="1120" height="660" loading="lazy">
+                    Hyprland
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/aldonunez05/config_stuff/tree/main/waybar" target="_blank" rel="noopener">
+                    <img src="pngs/config/waybar.png" alt="" width="1120" height="660" loading="lazy">
+                    Waybar
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/aldonunez05/config_stuff/tree/main/kitty" target="_blank" rel="noopener">
+                    <img src="pngs/config/kitty.png" alt="" width="1120" height="660" loading="lazy">
+                    kitty
+                </a>
             </li>
         </ul>
     </main>
